@@ -22,7 +22,10 @@ window.SHILIEN = {
     qsa("[data-map]").forEach(el => { el.href=c.map_url; el.target="_blank"; el.rel="noopener noreferrer"; });
     qsa("[data-year]").forEach(el => el.textContent=new Date().getFullYear());
     const menu=qs(".menu"), nav=qs(".navlinks");
-    if(menu&&nav) menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+    if(menu&&nav&&menu.dataset.menuBound!=="true") {
+      menu.dataset.menuBound="true";
+      menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});
+    }
   }
 
   function animate() {
@@ -49,7 +52,8 @@ window.SHILIEN = {
     bindBase();
     const announcement=qs("#siteAnnouncement");
     if(announcement && content.announcement) { announcement.textContent=content.announcement; announcement.classList.add("show"); }
-    renderCollection("servicesGrid", content.services, service => `<article class="card"><span class="num">${escapeHtml(service.no||"")}</span><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p><a href="services.html">了解更多 →</a></article>`);
+    const serviceCardClass=qs("#servicesGrid.service-grid") ? "feature-card" : "card";
+    renderCollection("servicesGrid", content.services, service => `<article class="${serviceCardClass}"><span class="num">${escapeHtml(service.no||"")}</span><h3>${escapeHtml(service.title)}</h3><p>${escapeHtml(service.description)}</p><a href="services.html">了解更多 →</a></article>`);
     renderCollection("newsGrid", content.news, item => `<article class="news-card"><small>${escapeHtml(item.date||"公告")}</small><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary||"")}</p></article>`);
     renderCollection("faqList", content.faq, item => `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`);
   };
