@@ -104,7 +104,7 @@ window.SHILIEN = {
       };
       if(pending.website) return;
       confirmText.textContent=[
-        "🚐 SHILIEN 接送預約資料確認",`👤 聯絡人：${pending.contact_name}`,`📞 電話：${pending.phone}`,
+        "🚐 丞聯接送預約資料確認",`👤 聯絡人：${pending.contact_name}`,`📞 電話：${pending.phone}`,
         `📧 Email：${pending.customer_email||"無"}`,`🧾 服務項目：${pending.service}`,`🚐 車型：${pending.vehicle_type}`,
         `📅 日期：${pending.date_display}`,`🕕 時間：${pending.time}`,`📍 上車：${pending.pickup}`,
         `🏥 目的地：${pending.destination}`,`♿ 輪椅：${pending.wheelchair}`,`🔄 回程：${pending.return_trip}`,
@@ -121,7 +121,7 @@ window.SHILIEN = {
         await fetch(c.booking_api_url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(pending)});
         lastSubmitted=Date.now(); closeModal(confirm);
         successText.textContent=[
-          "🚐 SHILIEN 接送預約通知",`👤 聯絡人：${pending.contact_name}`,`📞 電話：${pending.phone}`,
+          "🚐 丞聯接送預約通知",`👤 聯絡人：${pending.contact_name}`,`📞 電話：${pending.phone}`,
           `🚐 車型：${pending.vehicle_type}`,`📅 日期：${pending.date_display}`,`🕕 時間：${pending.time}`,
           `📍 上車：${pending.pickup}`,`🏥 目的地：${pending.destination}`,`♿ 輪椅：${pending.wheelchair}`,
           `🔄 回程：${pending.return_trip}`,`📝 備註：${pending.message}`,"",
@@ -147,7 +147,7 @@ window.SHILIEN = {
       if(!form.reportValidity()) return;
       const fd=new FormData(form);
       const text=[
-        "【SHILIEN 企業合作洽詢】",
+        "【丞聯企業合作洽詢】",
         `機構名稱：${clean(fd,"org","")}`,`聯絡人：${clean(fd,"name","")}`,`職稱：${clean(fd,"title")}`,
         `電話：${clean(fd,"phone","")}`,`Email：${clean(fd,"email","")}`,`合作類型：${clean(fd,"type","")}`,
         `需求說明：${clean(fd,"message","")}`
@@ -156,7 +156,7 @@ window.SHILIEN = {
         if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
         alert("合作資料已整理並複製。請貼到 LINE，或寄至 admin@shilien.com。V9.1 將接入企業合作案件後台。");
       } catch(err) {
-        location.href=`mailto:${c.email}?subject=${encodeURIComponent("SHILIEN 企業合作洽詢")}&body=${encodeURIComponent(text)}`;
+        location.href=`mailto:${c.email}?subject=${encodeURIComponent("丞聯企業合作洽詢")}&body=${encodeURIComponent(text)}`;
       }
     });
   }
